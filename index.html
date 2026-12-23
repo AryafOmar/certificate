@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>استمتع واحتفل | enjoy & Celebrate </title>
+    <title>استمتع واحتفل | enjoy & Celebrate</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cairo for Arabic, Montserrat for English -->
@@ -15,20 +15,20 @@
     
     <style>
         :root {
-            --bg-color: #fce7f3;
+            --bg-color: #f0f4f8;
             --card-bg: #ffffff;
-            --primary-color: #ec4899;
-            --primary-hover: #db2777;
-            --text-color: #831843;
-            --border-color: #fbcfe8;
-            --cert-border-outer: #f472b6;
-            --cert-border-inner: #fbcfe8;
+            --primary-color: #1e3a8a;
+            --primary-hover: #172554;
+            --text-color: #0f172a;
+            --border-color: #cbd5e1;
+            --cert-border-outer: #1e3a8a;
+            --cert-border-inner: #93c5fd;
         }
 
         body {
             font-family: 'Cairo', 'Montserrat', sans-serif;
             background-color: var(--bg-color);
-            color: #1e293b;
+            color: var(--text-color);
             transition: background-color 0.4s ease, color 0.4s ease;
         }
 
@@ -66,17 +66,15 @@
         }
 
         .theme-navy {
-    --bg-color: #f0f4f8;          /* خلفية الصفحة: أزرق رمادي فاتح جداً */
-    --card-bg: #ffffff;           /* خلفية البطاقة: أبيض */
-    --primary-color: #1e3a8a;     /* اللون الأساسي: كحلي */
-    --primary-hover: #172554;     /* عند تمرير الماوس: كحلي أغمق */
-    --text-color: #0f172a;        /* لون النص: كحلي داكن جداً */
-    --border-color: #cbd5e1;      /* حدود العناصر: رمادي مزرق ناعم */
-    --cert-border-outer: #1e3a8a; /* إطار الشهادة الخارجي: كحلي */
-    --cert-border-inner: #93c5fd; /* إطار الشهادة الداخلي: أزرق سماوي فاتح */
-}
-
-
+            --bg-color: #f0f4f8;          /* خلفية الصفحة: أزرق رمادي فاتح جداً */
+            --card-bg: #ffffff;           /* خلفية البطاقة: أبيض */
+            --primary-color: #1e3a8a;     /* اللون الأساسي: كحلي */
+            --primary-hover: #172554;     /* عند تمرير الماوس: كحلي أغمق */
+            --text-color: #0f172a;        /* لون النص: كحلي داكن جداً */
+            --border-color: #cbd5e1;      /* حدود العناصر: رمادي مزرق ناعم */
+            --cert-border-outer: #1e3a8a; /* إطار الشهادة الخارجي: كحلي */
+            --cert-border-inner: #93c5fd; /* إطار الشهادة الداخلي: أزرق سماوي فاتح */
+        }
 
         .theme-purple {
             --bg-color: #faf5ff;
@@ -100,7 +98,7 @@
         .certificate-frame {
             border: 8px double var(--cert-border-outer);
             box-shadow: inset 0 0 0 4px var(--cert-border-inner), 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-            background: linear-gradient(135deg, #ffffff 0%, #fffdfa 100%);
+            background: linear-gradient(135deg, var(--card-bg) 0%, #fffdfa 100%);
         }
 
         @media print {
@@ -125,7 +123,7 @@
         }
     </style>
 </head>
-<body class="theme-pink min-h-screen py-8 px-4 flex flex-col justify-between items-center transition-colors">
+<body class="theme-navy min-h-screen py-8 px-4 flex flex-col justify-between items-center transition-colors">
 
     <!-- Top Bar: Language & Title -->
     <header class="w-full max-w-3xl flex justify-between items-center mb-6 no-print">
@@ -152,7 +150,7 @@
 
             <div class="flex flex-col sm:flex-row gap-3 justify-center items-center max-w-xl mx-auto">
                 <input type="text" id="nameInput" placeholder="اكتب الاسم هنا..." 
-                    class="w-full sm:w-2/3 px-4 py-3 text-center sm:text-start rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-400 font-semibold text-gray-800 transition shadow-inner">
+                    class="w-full sm:w-2/3 px-4 py-3 text-center sm:text-start rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-900 font-semibold text-gray-800 transition shadow-inner">
                 
                 <button onclick="generateCertificateAndCelebrate()" 
                     class="theme-btn w-full sm:w-auto px-6 py-3 rounded-xl font-bold shadow-lg hover:shadow-xl active:scale-95 transition flex items-center justify-center gap-2 cursor-pointer">
@@ -161,7 +159,7 @@
                 </button>
             </div>
 
-            <!-- Toast / Message Alert Box (Replaces default alert) -->
+            <!-- Toast / Message Alert Box -->
             <div id="messageBox" class="hidden mt-4 p-3 bg-red-100 border border-red-300 text-red-700 text-sm font-semibold rounded-xl text-center">
                 <span id="messageText">الرجاء إدخال الاسم أولاً!</span>
             </div>
@@ -184,7 +182,7 @@
                 </div>
 
                 <!-- Certificate Title -->
-                <h3 class="text-2xl md:text-4xl font-extrabold mb-3 tracking-wide text-gray-800" id="certTitle">شهادة شكر وتقدير</h3>
+                <h3 class="text-2xl md:text-4xl font-extrabold mb-3 tracking-wide" style="color: var(--text-color);" id="certTitle">شهادة شكر وتقدير</h3>
                 <div class="w-24 h-1 bg-amber-400 mx-auto rounded-full mb-6"></div>
 
                 <!-- Subtitle / Body -->
@@ -192,7 +190,7 @@
                 
                 <!-- Recipient Name Output -->
                 <div class="my-4 py-2 border-b-2 border-dashed border-gray-300 inline-block px-8 max-w-full">
-                    <h2 id="nameOutput" class="text-2xl md:text-4xl font-black tracking-wider text-pink-600 break-words"></h2>
+                    <h2 id="nameOutput" class="text-2xl md:text-4xl font-black tracking-wider break-words" style="color: var(--primary-color);"></h2>
                 </div>
 
                 <p class="text-base md:text-xl font-bold text-gray-700 mt-4 leading-relaxed" id="certMessage">
@@ -240,16 +238,14 @@
             <button onclick="setTheme('pink')" class="w-8 h-8 rounded-full bg-pink-500 border-2 border-white shadow hover:scale-110 transition cursor-pointer" title="Pink"></button>
             <button onclick="setTheme('mint')" class="w-8 h-8 rounded-full bg-emerald-500 border-2 border-white shadow hover:scale-110 transition cursor-pointer" title="Mint Green"></button>
             <button onclick="setTheme('blue')" class="w-8 h-8 rounded-full bg-sky-500 border-2 border-white shadow hover:scale-110 transition cursor-pointer" title="Sky Blue"></button>
-            <button onclick="setTheme('yellow')" class="w-8 h-8 rounded-full bg-yellow-500 border-2 border-white shadow hover:scale-110 transition cursor-pointer" title="Soft Yellow"></button>
+            <button onclick="setTheme('navy')" class="w-8 h-8 rounded-full bg-blue-900 border-2 border-white shadow hover:scale-110 transition cursor-pointer" title="Navy Blue"></button>
             <button onclick="setTheme('purple')" class="w-8 h-8 rounded-full bg-purple-600 border-2 border-white shadow hover:scale-110 transition cursor-pointer" title="Purple"></button>
         </div>
     </footer>
 
     <script>
-        // State variables
-        let currentLang = 'ar'; // 'ar' or 'en'
+        let currentLang = 'ar';
 
-        // Language Dictionary
         const translations = {
             ar: {
                 appTitle: "منصة الشهادات والاحتفال",
@@ -291,12 +287,17 @@
             }
         };
 
-        // Initialize Page
-        window.onload = function() {
-            // Set Today's Date
+        function formatCurrentDate() {
             const today = new Date();
             const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('currentDate').textContent = today.toLocaleDateString(currentLang === 'ar' ? 'ar-SA' : 'en-US', dateOptions);
+            document.getElementById('currentDate').textContent = today.toLocaleDateString(
+                currentLang === 'ar' ? 'ar-SA' : 'en-US',
+                dateOptions
+            );
+        }
+
+        window.onload = function() {
+            formatCurrentDate();
         };
 
         function toggleLanguage() {
@@ -322,10 +323,7 @@
             document.getElementById('shareBtnText').textContent = t.shareBtnText;
             document.getElementById('themeLabel').textContent = t.themeLabel;
 
-            // Re-format date according to new language
-            const today = new Date();
-            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('currentDate').textContent = today.toLocaleDateString(currentLang === 'ar' ? 'ar-SA' : 'en-US', dateOptions);
+            formatCurrentDate();
         }
 
         function showToast(msg) {
@@ -347,38 +345,32 @@
                 return;
             }
 
-            // Display Name inside certificate
             document.getElementById('nameOutput').textContent = name;
             
-            // Show Certificate Box
             const certContainer = document.getElementById('certificateContainer');
             certContainer.classList.remove('hidden');
-            
-            // Scroll to Certificate smoothly on mobile
             certContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-            // Launch automatic celebratory sparkles
             launchConfetti();
         }
 
-        // Confetti / Fireworks effect
         function launchConfetti() {
-            var duration = 3 * 1000;
-            var animationEnd = Date.now() + duration;
-            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 999 };
+            const duration = 3 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 999 };
 
             function randomInRange(min, max) {
                 return Math.random() * (max - min) + min;
             }
 
-            var interval = setInterval(function() {
-                var timeLeft = animationEnd - Date.now();
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
 
                 if (timeLeft <= 0) {
                     return clearInterval(interval);
                 }
 
-                var particleCount = 50 * (timeLeft / duration);
+                const particleCount = 50 * (timeLeft / duration);
                 confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.4), y: Math.random() - 0.2 } }));
                 confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.6, 0.9), y: Math.random() - 0.2 } }));
             }, 200);
@@ -399,7 +391,6 @@
             if (navigator.share) {
                 navigator.share(shareData).catch(() => {});
             } else {
-                // Fallback copy to clipboard
                 const dummy = document.createElement('input');
                 document.body.appendChild(dummy);
                 dummy.value = window.location.href;
