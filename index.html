@@ -1,409 +1,839 @@
 <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>استمتع واحتفل | enjoy & Celebrate</title>
+
+    <title>استمتع واحتفل | enjoy & Celebrate </title>
+
     <!-- Tailwind CSS CDN -->
+
     <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Google Fonts: Cairo for Arabic, Montserrat for English -->
+
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
     <!-- Canvas Confetti Library -->
+
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
     <!-- FontAwesome Icons -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     
+
     <style>
+
         :root {
-            --bg-color: #f0f4f8;
+
+            --bg-color: #fce7f3;
+
             --card-bg: #ffffff;
-            --primary-color: #1e3a8a;
-            --primary-hover: #172554;
-            --text-color: #0f172a;
-            --border-color: #cbd5e1;
-            --cert-border-outer: #1e3a8a;
-            --cert-border-inner: #93c5fd;
+
+            --primary-color: #ec4899;
+
+            --primary-hover: #db2777;
+
+            --text-color: #831843;
+
+            --border-color: #fbcfe8;
+
+            --cert-border-outer: #f472b6;
+
+            --cert-border-inner: #fbcfe8;
+
         }
+
+ 
 
         body {
+
             font-family: 'Cairo', 'Montserrat', sans-serif;
+
             background-color: var(--bg-color);
-            color: var(--text-color);
+
+            color: #1e293b;
+
             transition: background-color 0.4s ease, color 0.4s ease;
+
         }
+
+ 
 
         .theme-pink {
+
             --bg-color: #fdf2f8;
+
             --card-bg: #ffffff;
+
             --primary-color: #ec4899;
+
             --primary-hover: #db2777;
+
             --text-color: #9d174d;
+
             --border-color: #fbcfe8;
+
             --cert-border-outer: #f472b6;
+
             --cert-border-inner: #fbcfe8;
+
         }
+
+ 
 
         .theme-mint {
+
             --bg-color: #f0fdf4;
+
             --card-bg: #ffffff;
+
             --primary-color: #10b981;
+
             --primary-hover: #059669;
+
             --text-color: #065f46;
+
             --border-color: #a7f3d0;
+
             --cert-border-outer: #34d399;
+
             --cert-border-inner: #a7f3d0;
+
         }
+
+ 
 
         .theme-blue {
+
             --bg-color: #f0f9ff;
+
             --card-bg: #ffffff;
+
             --primary-color: #0284c7;
+
             --primary-hover: #0369a1;
+
             --text-color: #075985;
+
             --border-color: #bae6fd;
+
             --cert-border-outer: #38bdf8;
+
             --cert-border-inner: #bae6fd;
+
         }
+
+ 
 
         .theme-navy {
-            --bg-color: #f0f4f8;          /* خلفية الصفحة: أزرق رمادي فاتح جداً */
-            --card-bg: #ffffff;           /* خلفية البطاقة: أبيض */
-            --primary-color: #1e3a8a;     /* اللون الأساسي: كحلي */
-            --primary-hover: #172554;     /* عند تمرير الماوس: كحلي أغمق */
-            --text-color: #0f172a;        /* لون النص: كحلي داكن جداً */
-            --border-color: #cbd5e1;      /* حدود العناصر: رمادي مزرق ناعم */
-            --cert-border-outer: #1e3a8a; /* إطار الشهادة الخارجي: كحلي */
-            --cert-border-inner: #93c5fd; /* إطار الشهادة الداخلي: أزرق سماوي فاتح */
-        }
+
+    --bg-color: #f0f4f8;          /* خلفية الصفحة: أزرق رمادي فاتح جداً */
+
+    --card-bg: #ffffff;           /* خلفية البطاقة: أبيض */
+
+    --primary-color: #1e3a8a;     /* اللون الأساسي: كحلي */
+
+    --primary-hover: #172554;     /* عند تمرير الماوس: كحلي أغمق */
+
+    --text-color: #0f172a;        /* لون النص: كحلي داكن جداً */
+
+    --border-color: #cbd5e1;      /* حدود العناصر: رمادي مزرق ناعم */
+
+    --cert-border-outer: #1e3a8a; /* إطار الشهادة الخارجي: كحلي */
+
+    --cert-border-inner: #93c5fd; /* إطار الشهادة الداخلي: أزرق سماوي فاتح */
+
+}
+
+ 
+
+ 
+
+ 
 
         .theme-purple {
+
             --bg-color: #faf5ff;
+
             --card-bg: #ffffff;
+
             --primary-color: #9333ea;
+
             --primary-hover: #7e22ce;
+
             --text-color: #581c87;
+
             --border-color: #e9d5ff;
+
             --cert-border-outer: #c084fc;
+
             --cert-border-inner: #e9d5ff;
+
         }
+
+ 
 
         .theme-btn {
+
             background-color: var(--primary-color);
+
             color: #ffffff;
+
         }
+
         .theme-btn:hover {
+
             background-color: var(--primary-hover);
+
         }
+
+ 
 
         .certificate-frame {
+
             border: 8px double var(--cert-border-outer);
+
             box-shadow: inset 0 0 0 4px var(--cert-border-inner), 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-            background: linear-gradient(135deg, var(--card-bg) 0%, #fffdfa 100%);
+
+            background: linear-gradient(135deg, #ffffff 0%, #fffdfa 100%);
+
         }
+
+ 
 
         @media print {
+
             body * {
+
                 visibility: hidden;
+
             }
+
             #printableCertificate, #printableCertificate * {
+
                 visibility: visible;
+
             }
+
             #printableCertificate {
+
                 position: absolute;
+
                 left: 0;
+
                 top: 0;
+
                 width: 100%;
+
                 margin: 0;
+
                 padding: 40px;
+
                 box-shadow: none;
+
             }
+
             .no-print {
+
                 display: none !important;
+
             }
+
         }
+
     </style>
+
 </head>
-<body class="theme-navy min-h-screen py-8 px-4 flex flex-col justify-between items-center transition-colors">
+
+<body class="theme-pink min-h-screen py-8 px-4 flex flex-col justify-between items-center transition-colors">
+
+ 
 
     <!-- Top Bar: Language & Title -->
+
     <header class="w-full max-w-3xl flex justify-between items-center mb-6 no-print">
+
         <div class="flex items-center space-x-2 space-x-reverse">
+
             <span class="text-3xl">🎉</span>
+
             <h1 class="text-xl md:text-2xl font-black text-gray-800 tracking-tight" id="appTitle">منصة الشهادات والاحتفال</h1>
+
         </div>
+
         
+
         <!-- Language Switcher Button -->
+
         <button onclick="toggleLanguage()" class="px-4 py-2 bg-white/80 backdrop-blur-md border border-gray-200 hover:border-gray-300 rounded-full text-sm font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
+
             <i class="fa-solid fa-globe text-gray-600"></i>
+
             <span id="langBtnText">English</span>
+
         </button>
+
     </header>
+
+ 
 
     <main class="w-full max-w-3xl flex-grow flex flex-col items-center">
 
+ 
+
         <!-- Input & Control Card -->
+
         <section class="w-full bg-white/90 backdrop-blur-md rounded-2xl p-5 md:p-8 shadow-xl border border-white/40 mb-8 no-print">
+
             <div class="mb-5 text-center">
+
                 <h2 class="text-lg md:text-xl font-bold text-gray-700 mb-1" id="inputHeading">أدخل الاسم للبدء بالاحتفال</h2>
+
                 <p class="text-xs md:text-sm text-gray-500" id="inputSubheading">سيتم توليد شهادة تقدير مخصصة وإطلاق شرارات الفرح</p>
+
             </div>
+
+ 
 
             <div class="flex flex-col sm:flex-row gap-3 justify-center items-center max-w-xl mx-auto">
+
                 <input type="text" id="nameInput" placeholder="اكتب الاسم هنا..." 
-                    class="w-full sm:w-2/3 px-4 py-3 text-center sm:text-start rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-900 font-semibold text-gray-800 transition shadow-inner">
+
+                    class="w-full sm:w-2/3 px-4 py-3 text-center sm:text-start rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-400 font-semibold text-gray-800 transition shadow-inner">
+
                 
+
                 <button onclick="generateCertificateAndCelebrate()" 
+
                     class="theme-btn w-full sm:w-auto px-6 py-3 rounded-xl font-bold shadow-lg hover:shadow-xl active:scale-95 transition flex items-center justify-center gap-2 cursor-pointer">
+
                     <i class="fa-solid fa-award"></i>
+
                     <span id="createBtnText">إنشاء الشهادة والاحتفال</span>
+
                 </button>
+
             </div>
 
-            <!-- Toast / Message Alert Box -->
+ 
+
+            <!-- Toast / Message Alert Box (Replaces default alert) -->
+
             <div id="messageBox" class="hidden mt-4 p-3 bg-red-100 border border-red-300 text-red-700 text-sm font-semibold rounded-xl text-center">
+
                 <span id="messageText">الرجاء إدخال الاسم أولاً!</span>
+
             </div>
+
         </section>
+
+ 
 
         <!-- Certificate Display Section -->
+
         <section id="certificateContainer" class="w-full hidden mb-8 transition-all duration-500">
+
             
+
             <div id="printableCertificate" class="certificate-frame rounded-2xl p-6 md:p-12 text-center relative overflow-hidden transition-all">
+
                 
+
                 <!-- Decorative Corner Badges -->
+
                 <div class="absolute top-3 right-3 md:top-6 md:right-6 text-2xl md:text-4xl text-yellow-500 opacity-60">✨</div>
+
                 <div class="absolute top-3 left-3 md:top-6 md:left-6 text-2xl md:text-4xl text-yellow-500 opacity-60">⭐</div>
+
                 <div class="absolute bottom-3 right-3 md:bottom-6 md:right-6 text-2xl md:text-4xl text-yellow-500 opacity-60">🏆</div>
+
                 <div class="absolute bottom-3 left-3 md:bottom-6 md:left-6 text-2xl md:text-4xl text-yellow-500 opacity-60">🌟</div>
 
+ 
+
                 <!-- Certificate Watermark / Header Icon -->
+
                 <div class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-4 bg-amber-100 rounded-full flex items-center justify-center border-2 border-amber-300 shadow-sm">
+
                     <i class="fa-solid fa-trophy text-2xl md:text-4xl text-amber-500"></i>
+
                 </div>
+
+ 
 
                 <!-- Certificate Title -->
-                <h3 class="text-2xl md:text-4xl font-extrabold mb-3 tracking-wide" style="color: var(--text-color);" id="certTitle">شهادة شكر وتقدير</h3>
+
+                <h3 class="text-2xl md:text-4xl font-extrabold mb-3 tracking-wide text-gray-800" id="certTitle">شهادة شكر وتقدير</h3>
+
                 <div class="w-24 h-1 bg-amber-400 mx-auto rounded-full mb-6"></div>
 
+ 
+
                 <!-- Subtitle / Body -->
+
                 <p class="text-base md:text-lg text-gray-600 mb-2" id="certSubtext">تتقدم منصة الإنجاز بخالص الشكر والتقدير للرائع/ة:</p>
+
                 
+
                 <!-- Recipient Name Output -->
+
                 <div class="my-4 py-2 border-b-2 border-dashed border-gray-300 inline-block px-8 max-w-full">
-                    <h2 id="nameOutput" class="text-2xl md:text-4xl font-black tracking-wider break-words" style="color: var(--primary-color);"></h2>
+
+                    <h2 id="nameOutput" class="text-2xl md:text-4xl font-black tracking-wider text-pink-600 break-words"></h2>
+
                 </div>
+
+ 
 
                 <p class="text-base md:text-xl font-bold text-gray-700 mt-4 leading-relaxed" id="certMessage">
+
                     على الجهود العظيمة والإنجاز المميز! برافو.. فخورين فيك جداً! 👏🎉
+
                 </p>
 
+ 
+
                 <!-- Date & Signature Row -->
+
                 <div class="mt-8 md:mt-12 pt-6 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center text-xs md:text-sm text-gray-500 gap-4">
+
                     <div class="text-center sm:text-start">
+
                         <span id="dateLabel">تاريخ الإنجاز:</span>
+
                         <span id="currentDate" class="font-semibold text-gray-700"></span>
+
                     </div>
+
                     <div class="text-center sm:text-end">
+
                         <p class="font-bold text-gray-700 text-sm md:text-base" id="stampLabel">منصة الاحتفال والإنجاز ✨</p>
+
                     </div>
+
                 </div>
+
             </div>
+
+ 
 
             <!-- Action Buttons for Certificate -->
+
             <div class="flex flex-wrap justify-center gap-3 mt-6 no-print">
+
                 <button onclick="launchConfetti()" class="px-5 py-2.5 bg-yellow-500 hover:bg-yellow-600 text-white font-bold rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
+
                     <span id="sparkleBtnText">إطلاق الشرارات 🎉</span>
+
                 </button>
+
+ 
 
                 <button onclick="printCertificate()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+
                     <i class="fa-solid fa-print"></i>
+
                     <span id="printBtnText">طباعة / حفظ PDF</span>
+
                 </button>
 
+ 
+
                 <button onclick="shareCertificate()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+
                     <i class="fa-solid fa-share-nodes"></i>
+
                     <span id="shareBtnText">مشاركة</span>
+
                 </button>
+
             </div>
+
         </section>
+
+ 
 
     </main>
 
+ 
+
     <!-- Footer & Theme Selector Controls -->
+
     <footer class="w-full max-w-3xl mt-auto pt-6 border-t border-black/5 no-print text-center">
+
         <label for="themeSelect" class="block text-xs md:text-sm font-bold text-gray-700 mb-2" id="themeLabel">اختر ثيم الألوان المفضّل:</label>
+
         
+
         <div class="flex justify-center items-center gap-2 flex-wrap">
+
             <button onclick="setTheme('pink')" class="w-8 h-8 rounded-full bg-pink-500 border-2 border-white shadow hover:scale-110 transition cursor-pointer" title="Pink"></button>
+
             <button onclick="setTheme('mint')" class="w-8 h-8 rounded-full bg-emerald-500 border-2 border-white shadow hover:scale-110 transition cursor-pointer" title="Mint Green"></button>
+
             <button onclick="setTheme('blue')" class="w-8 h-8 rounded-full bg-sky-500 border-2 border-white shadow hover:scale-110 transition cursor-pointer" title="Sky Blue"></button>
-            <button onclick="setTheme('navy')" class="w-8 h-8 rounded-full bg-blue-900 border-2 border-white shadow hover:scale-110 transition cursor-pointer" title="Navy Blue"></button>
+
+            <button onclick="setTheme('yellow')" class="w-8 h-8 rounded-full bg-yellow-500 border-2 border-white shadow hover:scale-110 transition cursor-pointer" title="Soft Yellow"></button>
+
             <button onclick="setTheme('purple')" class="w-8 h-8 rounded-full bg-purple-600 border-2 border-white shadow hover:scale-110 transition cursor-pointer" title="Purple"></button>
+
         </div>
+
     </footer>
 
+ 
+
     <script>
-        let currentLang = 'ar';
+
+        // State variables
+
+        let currentLang = 'ar'; // 'ar' or 'en'
+
+ 
+
+        // Language Dictionary
 
         const translations = {
+
             ar: {
+
                 appTitle: "منصة الشهادات والاحتفال",
+
                 langBtnText: "English",
+
                 inputHeading: "أدخل الاسم للبدء بالاحتفال",
+
                 inputSubheading: "سيتم توليد شهادة تقدير مخصصة وإطلاق شرارات الفرح",
+
                 placeholder: "اكتب الاسم هنا...",
+
                 createBtnText: "إنشاء الشهادة والاحتفال",
+
                 errorEmptyName: "الرجاء إدخال الاسم أولاً!",
+
                 certTitle: "شهادة شكر وتقدير",
+
                 certSubtext: "تتقدم منصة الإنجاز بخالص الشكر والتقدير للرائع/ة:",
+
                 certMessage: "على الجهود العظيمة والإنجاز المميز! برافو.. فخورين فيك جداً! 👏🎉",
+
                 dateLabel: "تاريخ الإنجاز: ",
+
                 stampLabel: "منصة الاحتفال والإنجاز ✨",
+
                 sparkleBtnText: "إطلاق الشرارات 🎉",
+
                 printBtnText: "طباعة / حفظ PDF",
+
                 shareBtnText: "مشاركة",
+
                 themeLabel: "اختر ثيم الألوان المفضّل:",
+
                 shareSuccess: "تم نسخ رابط التهنئة!"
+
             },
+
             en: {
+
                 appTitle: "Celebration & Certificate Platform",
+
                 langBtnText: "العربية",
+
                 inputHeading: "Enter Name to Start Celebrating",
+
                 inputSubheading: "A custom certificate will be generated with celebratory sparkles!",
+
                 placeholder: "Type name here...",
+
                 createBtnText: "Generate & Celebrate",
+
                 errorEmptyName: "Please enter a name first!",
+
                 certTitle: "Certificate of Appreciation",
+
                 certSubtext: "This certificate is proudly presented to:",
+
                 certMessage: "For outstanding efforts and great achievement! Bravo.. We are super proud of you! 👏🎉",
+
                 dateLabel: "Date of Achievement: ",
+
                 stampLabel: "Celebration Platform ✨",
+
                 sparkleBtnText: "Launch Sparkles 🎉",
+
                 printBtnText: "Print / Save PDF",
+
                 shareBtnText: "Share",
+
                 themeLabel: "Choose your favorite theme:",
+
                 shareSuccess: "Celebration link copied!"
+
             }
+
         };
 
-        function formatCurrentDate() {
-            const today = new Date();
-            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('currentDate').textContent = today.toLocaleDateString(
-                currentLang === 'ar' ? 'ar-SA' : 'en-US',
-                dateOptions
-            );
-        }
+ 
+
+        // Initialize Page
 
         window.onload = function() {
-            formatCurrentDate();
+
+            // Set Today's Date
+
+            const today = new Date();
+
+            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+
+            document.getElementById('currentDate').textContent = today.toLocaleDateString(currentLang === 'ar' ? 'ar-SA' : 'en-US', dateOptions);
+
         };
 
+ 
+
         function toggleLanguage() {
+
             currentLang = currentLang === 'ar' ? 'en' : 'ar';
+
             document.documentElement.lang = currentLang;
+
             document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
 
+ 
+
             const t = translations[currentLang];
+
             
+
             document.getElementById('appTitle').textContent = t.appTitle;
+
             document.getElementById('langBtnText').textContent = t.langBtnText;
+
             document.getElementById('inputHeading').textContent = t.inputHeading;
+
             document.getElementById('inputSubheading').textContent = t.inputSubheading;
+
             document.getElementById('nameInput').placeholder = t.placeholder;
+
             document.getElementById('createBtnText').textContent = t.createBtnText;
+
             document.getElementById('certTitle').textContent = t.certTitle;
+
             document.getElementById('certSubtext').textContent = t.certSubtext;
+
             document.getElementById('certMessage').textContent = t.certMessage;
+
             document.getElementById('dateLabel').textContent = t.dateLabel;
+
             document.getElementById('stampLabel').textContent = t.stampLabel;
+
             document.getElementById('sparkleBtnText').textContent = t.sparkleBtnText;
+
             document.getElementById('printBtnText').textContent = t.printBtnText;
+
             document.getElementById('shareBtnText').textContent = t.shareBtnText;
+
             document.getElementById('themeLabel').textContent = t.themeLabel;
 
-            formatCurrentDate();
+ 
+
+            // Re-format date according to new language
+
+            const today = new Date();
+
+            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+
+            document.getElementById('currentDate').textContent = today.toLocaleDateString(currentLang === 'ar' ? 'ar-SA' : 'en-US', dateOptions);
+
         }
+
+ 
 
         function showToast(msg) {
+
             const box = document.getElementById('messageBox');
+
             document.getElementById('messageText').textContent = msg;
+
             box.classList.remove('hidden');
+
             setTimeout(() => {
+
                 box.classList.add('hidden');
+
             }, 3000);
+
         }
+
+ 
 
         function generateCertificateAndCelebrate() {
+
             const nameInput = document.getElementById('nameInput');
+
             const name = nameInput.value.trim();
 
+ 
+
             if (!name) {
+
                 showToast(translations[currentLang].errorEmptyName);
+
                 nameInput.focus();
+
                 return;
+
             }
+
+ 
+
+            // Display Name inside certificate
 
             document.getElementById('nameOutput').textContent = name;
+
             
+
+            // Show Certificate Box
+
             const certContainer = document.getElementById('certificateContainer');
+
             certContainer.classList.remove('hidden');
+
+            
+
+            // Scroll to Certificate smoothly on mobile
+
             certContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
+ 
+
+            // Launch automatic celebratory sparkles
+
             launchConfetti();
+
         }
+
+ 
+
+        // Confetti / Fireworks effect
 
         function launchConfetti() {
-            const duration = 3 * 1000;
-            const animationEnd = Date.now() + duration;
-            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 999 };
+
+            var duration = 3 * 1000;
+
+            var animationEnd = Date.now() + duration;
+
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 999 };
+
+ 
 
             function randomInRange(min, max) {
+
                 return Math.random() * (max - min) + min;
+
             }
 
-            const interval = setInterval(function() {
-                const timeLeft = animationEnd - Date.now();
+ 
+
+            var interval = setInterval(function() {
+
+                var timeLeft = animationEnd - Date.now();
+
+ 
 
                 if (timeLeft <= 0) {
+
                     return clearInterval(interval);
+
                 }
 
-                const particleCount = 50 * (timeLeft / duration);
+ 
+
+                var particleCount = 50 * (timeLeft / duration);
+
                 confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.4), y: Math.random() - 0.2 } }));
+
                 confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.6, 0.9), y: Math.random() - 0.2 } }));
+
             }, 200);
+
         }
+
+ 
 
         function printCertificate() {
+
             window.print();
+
         }
+
+ 
 
         function shareCertificate() {
+
             const name = document.getElementById('nameOutput').textContent || '';
+
             const shareData = {
+
                 title: translations[currentLang].appTitle,
+
                 text: `${translations[currentLang].certTitle} - ${name}`,
+
                 url: window.location.href
+
             };
 
+ 
+
             if (navigator.share) {
+
                 navigator.share(shareData).catch(() => {});
+
             } else {
+
+                // Fallback copy to clipboard
+
                 const dummy = document.createElement('input');
+
                 document.body.appendChild(dummy);
+
                 dummy.value = window.location.href;
+
                 dummy.select();
+
                 document.execCommand('copy');
+
                 document.body.removeChild(dummy);
+
                 showToast(translations[currentLang].shareSuccess);
+
             }
+
         }
 
+ 
+
         function setTheme(themeName) {
+
             document.body.className = `theme-${themeName} min-h-screen py-8 px-4 flex flex-col justify-between items-center transition-colors`;
+
         }
+
     </script>
+
 </body>
+
 </html>
+
+
+
+
